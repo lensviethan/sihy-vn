@@ -28,6 +28,7 @@ jobs:
             --exclude CNAME --exclude README.md --exclude .nojekyll \
             /tmp/sihy/ ./
           python3 /tmp/sihy/tools/dong_bo_gia.py .   # giá/mô tả sửa từ trang quản trị
+          python3 /tmp/sihy/tools/sap_xep_san_pham.py .
           python3 .github/scripts/doi-ten-mien.py .
           echo sihy.vn > CNAME; touch .nojekyll
       - name: Lưu thay đổi
