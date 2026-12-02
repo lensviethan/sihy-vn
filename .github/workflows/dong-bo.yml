@@ -20,6 +20,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Lấy nội dung mới nhất từ repo sihy
         run: |
           git clone --depth 1 https://github.com/lensviethan/sihy /tmp/sihy
@@ -38,7 +40,7 @@ jobs:
           git config user.email "41898+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "doi=0" >> $GITHUB_OUTPUT; else
-            git commit -m "Đồng bộ nội dung từ sihylens.vn"; git push; echo "doi=1" >> $GITHUB_OUTPUT; fi
+            git commit -m "Đồng bộ nội dung từ sihylens.vn"; git push || (git pull --rebase -X theirs origin main && git push); echo "doi=1" >> $GITHUB_OUTPUT; fi
       - uses: actions/configure-pages@v5
         if: steps.luu.outputs.doi == '1' || github.event_name != 'schedule'
       - uses: actions/upload-pages-artifact@v3
